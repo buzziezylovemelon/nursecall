@@ -25,17 +25,23 @@
 
 ต้องมี Windows, เว็บแคม, Visual Studio (เลือกติดตั้ง C++ และ C++/CLI support), .NET Framework 4.7.2 ขึ้นไป และ OpenCV 4.12
 
-1. เปิด `project222/Assignment_project/Assignment_project.sln`
-2. แก้ path ของ OpenCV ใน Project Properties (Include Directories และ Library Directories) ให้ตรงกับเครื่อง
-3. ตั้งค่า LINE Messaging API เป็น environment variable แล้วปิดเปิด Visual Studio ใหม่
+1. แตก OpenCV ไว้ที่ `C:\opencv` ถ้าไว้ที่อื่น ให้ตั้งตัวแปรแล้วปิดเปิด Visual Studio ใหม่
+
+```powershell
+setx OPENCV_ROOT "D:\opencv"
+```
+
+2. ตั้งค่า LINE Messaging API (ข้ามได้ถ้าไม่ลองปุ่มส่ง LINE)
 
 ```powershell
 setx LINE_CHANNEL_TOKEN "channel access token ของคุณ"
 setx LINE_USER_ID "user id ของผู้รับ"
 ```
 
-4. Build แบบ x64 แล้วรัน ไฟล์ `opencv_world4120d.dll` ต้องอยู่ใน PATH หรือข้างไฟล์ `.exe`
-5. ถ้ารันไฟล์ `.exe` นอก Visual Studio ให้คัดลอก `haarcascade_frontalface_alt2.xml` และ `haarcascade_eye.xml` ไปไว้โฟลเดอร์เดียวกัน
+3. เปิด `project222/Assignment_project/Assignment_project.sln`
+4. เลือก **Release** และ **x64** แล้ว Build และรัน
+
+ตอน build โปรแกรมจะคัดลอกไฟล์ `haarcascade_*.xml` และ DLL ของ OpenCV ไปไว้ข้าง `.exe` ให้เอง
 
 **ห้ามเขียน token ลงในโค้ดหรือ commit ขึ้น Git**
 

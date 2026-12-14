@@ -37,13 +37,13 @@ namespace Assignment_project {
 
 			// โหลดโมเดลจับหน้า
 			if (!faceDetector->load("haarcascade_frontalface_alt2.xml")) {
-				MessageBox::Show("หาไฟล์ haarcascade_frontalface_alt2.xml ไม่เจอ! กรุณาเช็คว่าวางไฟล์ไว้ในโฟลเดอร์เดียวกับ .exe หรือยัง");
+				MessageBox::Show(L"หาไฟล์ haarcascade_frontalface_alt2.xml ไม่เจอ! กรุณาเช็คว่าวางไฟล์ไว้ในโฟลเดอร์เดียวกับ .exe หรือยัง");
 			}
 
 			// โหลดโมเดลจับตา
 			eyeDetector = new cv::CascadeClassifier();
 			if (!eyeDetector->load("haarcascade_eye.xml")) {
-				MessageBox::Show("หาไฟล์ haarcascade_eye.xml ไม่เจอ! โหลดหรือยังครับ?");
+				MessageBox::Show(L"หาไฟล์ haarcascade_eye.xml ไม่เจอ! โหลดหรือยังครับ?");
 			}
 
 			isCameraRunning = false;
@@ -276,6 +276,10 @@ namespace Assignment_project {
 		   // --- Event Handlers ---
 	private: System::Void btnStart_Click(System::Object^ sender, System::EventArgs^ e) {
 		if (!isCameraRunning) {
+			if (faceDetector->empty() || eyeDetector->empty()) {
+				MessageBox::Show(L"ไม่พบไฟล์ haarcascade_*.xml จึงเปิดกล้องไม่ได้ กรุณาวางไฟล์ไว้ในโฟลเดอร์เดียวกับโปรแกรม");
+				return;
+			}
 			capture->open(0);
 			if (capture->isOpened()) {
 				timer1->Start();
